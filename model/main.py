@@ -26,6 +26,8 @@ st.divider()
 #input section 
 st.subheader("Enter student details")
 
+Name = st.text_input("Student Name", max_chars=50, placeholder="Enter student name")
+
 
 #Location
 Gender= st.selectbox(
@@ -48,7 +50,7 @@ Studey_hours = st.number_input(
     min_value = 0,
     max_value = 30,
     value =17,
-    step =100
+    step =1
 
 )
 
@@ -81,6 +83,9 @@ st.divider()
 # prediection button
 
 if st.button("Student Result ",  type = "primary"):
+    if not Name.strip():
+        st.warning("⚠️ Please enter your name.")
+        st.stop()
     input_data = pd.DataFrame({
         "gender": [Gender],
         "study_hours_per_week": [Studey_hours],
@@ -100,17 +105,22 @@ if st.button("Student Result ",  type = "primary"):
     st.subheader("Student Pass/Fail Prediction")
 
     if prediction == 1:
+        if Name =="":
+            st.warning("Please enter the student name.")
+
+
         st.metric(
+        
         label="Student Result",
-        value="PASS ✅" 
+        value=f"{Name} PASS ✅" 
         )
-        st.success("Congratulations! Student is predicted to PASS.")
+        st.success(f"Congratulations!{Name} your PASSED.")
     else:
         st.metric(
         label="Student Result",
-        value="FAIL ❌"
+        value="f{Name} FAIL ❌"
         )
-        st.error("Student is predicted to FAIL.")
+        st.error(f"Beterluck next time {Name} your FAIL.")
     if hasattr(model, "predict_proba"):
         probabilities = model.predict_proba(input_data)[0]
         predicted_index = list(model.classes_).index(prediction)
