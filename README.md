@@ -30,4 +30,4 @@ pip install -r requirements.txt
 
 Start the Streamlit application:
 
-streamlit run main.py
+streamlit run model/main.py
