@@ -22,7 +22,7 @@ y =df['passed']
 
 
 #columns to  be defined
-categorical_features = x=['gender', 'extracurricular', 'internet_access']
+categorical_features = ['gender', 'extracurricular', 'internet_access']
 numerical_features = ['study_hours_per_week', 'attendance_pct', 'assignments_completed_pct', 'internal_marks']
 
 
